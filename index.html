@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BYTO · Contenido que vende. Sistemas que ordenan.</title>
+<meta name="description" content="BYTO es una agencia de Zona Norte, Buenos Aires: contenido para redes y gestión para negocios.">
+<meta name="theme-color" content="#0E0E12">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{--ink:#0E0E12;--ink2:#17171D;--line:#2A2A33;--bone:#F4F3EE;--muted:#A3A3AB;--lime:#C6F432;--indigo:#5B5BF0}
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--ink);color:var(--bone);font-family:Inter,system-ui,sans-serif}
+  a{color:inherit}
+  .deck{height:100vh;height:100dvh;overflow-y:auto;scroll-snap-type:y mandatory;scroll-behavior:smooth}
+  .slide{min-height:100vh;min-height:100dvh;scroll-snap-align:start;padding:28px clamp(20px,5vw,72px) 36px;display:flex;flex-direction:column;justify-content:space-between;gap:32px;border-bottom:1px solid var(--line);position:relative}
+  .top,.foot{display:flex;justify-content:space-between;align-items:center;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+  .foot{border-top:1px solid var(--line);padding-top:16px}
+  .logo{font-family:'Space Grotesk',sans-serif;font-weight:700;letter-spacing:-.065em;display:inline-flex;align-items:flex-end;line-height:.9;color:var(--bone);text-transform:none}
+  .logo i{display:inline-block;background:var(--lime);width:.23em;height:.23em;margin-left:.07em;margin-bottom:.12em}
+  .kicker{font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--lime);margin:0 0 18px}
+  h1,h2{font-family:'Space Grotesk',sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:-.035em;line-height:.92;margin:0}
+  h1{font-size:clamp(64px,13vw,210px)}
+  h2{font-size:clamp(44px,7.5vw,120px)}
+  h1 span,h2 span{color:var(--lime)}
+  .lead{font-size:clamp(17px,1.7vw,22px);line-height:1.45;max-width:720px;color:#D9D8D2;margin:24px 0 0}
+  .grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+  .grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+  .card{border:1px solid var(--line);border-radius:22px;padding:28px;background:var(--ink2)}
+  .card.lime{background:var(--lime);color:var(--ink);border-color:var(--lime)}
+  .num{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:15px;letter-spacing:.1em;color:var(--lime)}
+  .card.lime .num{color:var(--ink)}
+  .card h3{font-family:'Space Grotesk',sans-serif;font-weight:700;text-transform:uppercase;font-size:clamp(26px,2.6vw,38px);letter-spacing:-.02em;margin:14px 0 14px;line-height:1}
+  .card ul{margin:0;padding-left:18px;line-height:1.75;font-size:16px}
+  .card p{margin:0;line-height:1.5;font-size:16px;color:#D0CFC9}
+  .reels{display:flex;gap:16px;overflow-x:auto;padding-bottom:8px;scroll-snap-type:x mandatory}
+  .reel{flex:0 0 auto;width:clamp(200px,22vw,290px);scroll-snap-align:start}
+  .reel button{all:unset;cursor:pointer;display:block;width:100%;aspect-ratio:9/16;border-radius:18px;overflow:hidden;position:relative;background:var(--ink2) center/cover no-repeat;border:1px solid var(--line)}
+  .reel button:focus-visible{outline:3px solid var(--lime);outline-offset:3px}
+  .reel button::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(14,14,18,.75),rgba(14,14,18,0) 45%)}
+  .play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:64px;height:64px;border-radius:50%;background:var(--lime);display:flex;align-items:center;justify-content:center;z-index:1}
+  .reel iframe{width:100%;aspect-ratio:9/16;border:0;border-radius:18px;background:#000;display:block}
+  .reel .cap{margin-top:10px;font-size:14px;font-weight:600}
+  .reel .cap small{display:block;font-weight:400;color:var(--muted);font-size:12px;letter-spacing:.08em;text-transform:uppercase;margin-top:2px}
+  .client-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
+  .tag{border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:13px;color:var(--muted)}
+  .cta{display:inline-flex;align-items:center;gap:10px;background:var(--lime);color:var(--ink);text-decoration:none;font-weight:700;font-family:'Space Grotesk',sans-serif;text-transform:uppercase;letter-spacing:.02em;border-radius:999px;padding:16px 26px;font-size:18px;min-height:44px}
+  .cta.ghost{background:transparent;color:var(--bone);border:1px solid var(--line)}
+  .nav{position:fixed;right:clamp(14px,3vw,36px);bottom:22px;display:flex;align-items:center;gap:10px;z-index:10;background:rgba(14,14,18,.85);backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:999px;padding:6px 8px 6px 16px}
+  .nav span{font-size:13px;letter-spacing:.12em;color:var(--muted);font-variant-numeric:tabular-nums}
+  .nav button{all:unset;cursor:pointer;width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--bone)}
+  .nav button:hover,.nav button:focus-visible{background:var(--lime);color:var(--ink)}
+  .hint{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+  @media (max-width:900px){.grid4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media (max-width:640px){.grid2,.grid4{grid-template-columns:1fr}.hint{display:none}.slide{padding-bottom:90px}}
+</style>
+</head>
+<body>
+<main class="deck" id="deck">
+
+  <!-- 01 PORTADA -->
+  <section class="slide" aria-label="Portada">
+    <div class="top"><span class="logo" style="font-size:30px">byto<i></i></span><span class="idx"></span></div>
+    <div>
+      <p class="kicker">Agencia de contenido y gestión · Zona Norte, Buenos Aires</p>
+      <h1>Somos<br><span>byto.</span></h1>
+      <p class="lead">Contenido que vende. Sistemas que ordenan. Hacemos los videos y las redes de tu negocio, y te ordenamos la gestión para que ninguna consulta se pierda.</p>
+    </div>
+    <div class="foot"><span>Portfolio 2026</span><span class="hint">Flechas o scroll para navegar</span></div>
+  </section>
+
+  <!-- 02 QUÉ HACEMOS -->
+  <section class="slide" aria-label="Qué hacemos">
+    <div class="top"><span>Qué hacemos</span><span class="idx"></span></div>
+    <div>
+      <h2>Atraemos<br>y <span>ordenamos.</span></h2>
+      <div class="grid2" style="margin-top:40px">
+        <div class="card">
+          <span class="num">01</span>
+          <h3>Atraemos</h3>
+          <ul><li>Reels y videos de producto</li><li>Contenido UGC y storytelling</li><li>Manejo de redes</li><li>Estrategia de contenido</li></ul>
+        </div>
+        <div class="card lime">
+          <span class="num">02</span>
+          <h3>Ordenamos</h3>
+          <ul><li>CRM de clientes</li><li>Seguimiento de consultas</li><li>Turnos, stock y ventas</li><li>Reportes con números claros</li></ul>
+        </div>
+      </div>
+    </div>
+    <div class="foot"><span>Servicios</span><span>Un solo equipo</span></div>
+  </section>
+
+  <!-- PORTFOLIO (se genera desde el array CLIENTS) -->
+  <div id="portfolio"></div>
+
+  <!-- CÓMO TRABAJAMOS -->
+  <section class="slide" aria-label="Cómo trabajamos">
+    <div class="top"><span>Cómo trabajamos</span><span class="idx"></span></div>
+    <div>
+      <h2>4 pasos.<br><span>Cero vueltas.</span></h2>
+      <div class="grid4" style="margin-top:40px">
+        <div class="card"><span class="num">01</span><h3>Diagnóstico</h3><p>Revisamos tus redes y cómo vendés hoy. 15 minutos, sin costo.</p></div>
+        <div class="card"><span class="num">02</span><h3>Plan</h3><p>Qué publicar, cuándo, y qué sistema necesitás para no perder consultas.</p></div>
+        <div class="card"><span class="num">03</span><h3>Producción</h3><p>Grabamos, editamos y publicamos. Armamos tu gestión.</p></div>
+        <div class="card lime"><span class="num">04</span><h3>Medimos</h3><p>Cada mes: consultas, clientes y ventas. Lo que no vende, se cambia.</p></div>
+      </div>
+    </div>
+    <div class="foot"><span>Proceso</span><span>byto</span></div>
+  </section>
+
+  <!-- CIERRE -->
+  <section class="slide" aria-label="Contacto">
+    <div class="top"><span class="logo" style="font-size:30px">byto<i></i></span><span class="idx"></span></div>
+    <div>
+      <p class="kicker">¿Hablamos?</p>
+      <h2>Hagamos que<br>tu negocio <span>se vea.</span></h2>
+      <div style="display:flex;gap:14px;flex-wrap:wrap;margin-top:40px">
+        <a class="cta" href="mailto:somosbyto@gmail.com?subject=Quiero%20hablar%20con%20BYTO">Escribinos →</a>
+        <a class="cta ghost" href="https://instagram.com/somosbyto" target="_blank" rel="noopener">@somosbyto</a>
+      </div>
+      <p class="lead">somosbyto@gmail.com · Zona Norte, Buenos Aires</p>
+    </div>
+    <div class="foot"><span>byto / Buenos Aires</span><span>2026</span></div>
+  </section>
+</main>
+
+<nav class="nav" aria-label="Navegación de diapositivas">
+  <span id="counter">01 / 01</span>
+  <button type="button" id="prev" aria-label="Diapositiva anterior"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="18 15 12 9 6 15"/></svg></button>
+  <button type="button" id="next" aria-label="Diapositiva siguiente"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button>
+</nav>
+
+<script>
+// ─── PORTFOLIO: para sumar un trabajo, agregá un objeto acá ───
+// id = el ID del archivo de Drive (tiene que estar compartido "cualquiera con el link")
+const CLIENTS = [
+  { name:"Angus Brother", rubro:"Hamburguesería", videos:[
+    {id:"1CBuL6bQN6e4stC1LHlqojeJCt_lApm8b", t:"Hamburguesa fuera de carta"},
+    {id:"1D02h4YqiZOPh1eMjhj6olYfnkxQKdSbf", t:"Ruido en mi cabeza"} ]},
+  { name:"Don Tor Pollo", rubro:"Gastronomía", videos:[
+    {id:"11B-z9-VK7NLVMkelKghYlZS00sD6CmQK", t:"Burger del mes"},
+    {id:"141r7RMd3qNzai5rLeUrDKouu5ba-uEdj", t:"Promos de septiembre"},
+    {id:"1PQDBDB0r0-FKqu5G7BH36PuujPVEnJ-9", t:"Reel"} ]},
+  { name:"Virtus Padel", rubro:"Pádel", videos:[
+    {id:"124GFKWmfCNUUgnFRPpOpdl_7-NgpY1dN", t:"Virtus Padel"},
+    {id:"1le3zPkaQtUsw8K3-gfHixfYVKmRBbucm", t:"Bolso de pádel"},
+    {id:"14OI4k1DxbpXu6wdrMCYAY93C71JuDlrd", t:"Virtus Padel 22"} ]},
+  { name:"SG Dermatología", rubro:"Salud y estética", videos:[
+    {id:"11ex7Webv9xYy4mgxIIRX4Z-Y_kh174SN", t:"Reservá tu turno"} ]},
+  { name:"BNA", rubro:"Contenido de marca", videos:[
+    {id:"1ksABLfyWjC_6HxO8FtICl6SDAPsSiTGD", t:"Reel 01"},
+    {id:"1shSPqB9ZmqvV7Qq3yg08eT5Kv-cax104", t:"Reel 02"},
+    {id:"1_5Q6UYf3Fxy0pWZjqndpzQgriKNg-l02", t:"Reel 03"} ]},
+  { name:"Fútbol Cebado", rubro:"Deporte", videos:[
+    {id:"1-dGdZqLcLty3MZhb6hMR_MXXWbgRVnZN", t:"Reel 01"},
+    {id:"1uBGSGFO_TSdY1fT3UiziZAQFl015ydrG", t:"Reel 02"},
+    {id:"1DexdKNoF5iZwViBOpSF6jWCjqR2FqgOM", t:"Reel 03"},
+    {id:"1xECajHgLRnWHBqX56iJr3omqJEruLUQq", t:"Reel 04"} ]},
+  { name:"Mit Jerkey", rubro:"Producto", videos:[
+    {id:"1TWA2-El01AQNAwTfvRjyX9Fyqu_c_R7d", t:"Reel"} ]}
+];
+
+const host = document.getElementById('portfolio');
+CLIENTS.forEach((c, i) => {
+  const s = document.createElement('section');
+  s.className = 'slide';
+  s.setAttribute('aria-label', 'Trabajo: ' + c.name);
+  const n = String(i + 1).padStart(2, '0');
+  s.innerHTML = `
+    <div class="top"><span>Trabajos · ${n} / ${String(CLIENTS.length).padStart(2,'0')}</span><span class="idx"></span></div>
+    <div>
+      <div class="client-head">
+        <div><p class="kicker">${c.rubro}</p><h2>${c.name}<span>.</span></h2></div>
+        <span class="tag">${c.videos.length} ${c.videos.length === 1 ? 'pieza' : 'piezas'}</span>
+      </div>
+      <div class="reels" style="margin-top:32px"></div>
+    </div>
+    <div class="foot"><span>Portfolio</span><span>Tocá un video para reproducirlo</span></div>`;
+  const row = s.querySelector('.reels');
+  c.videos.forEach(v => {
+    const d = document.createElement('div');
+    d.className = 'reel';
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.setAttribute('aria-label', 'Reproducir ' + c.name + ': ' + v.t);
+    b.style.backgroundImage = `url(https://drive.google.com/thumbnail?id=${v.id}&sz=w600)`;
+    b.innerHTML = '<span class="play"><svg width="22" height="22" viewBox="0 0 24 24" fill="#0E0E12" aria-hidden="true"><polygon points="7 4 20 12 7 20"/></svg></span>';
+    b.addEventListener('click', () => {
+      const f = document.createElement('iframe');
+      f.src = `https://drive.google.com/file/d/${v.id}/preview`;
+      f.allow = 'autoplay; fullscreen';
+      f.allowFullscreen = true;
+      f.title = c.name + ': ' + v.t;
+      b.replaceWith(f);
+    });
+    const cap = document.createElement('div');
+    cap.className = 'cap';
+    cap.innerHTML = `${v.t}<small>${c.name}</small>`;
+    d.append(b, cap);
+    row.append(d);
+  });
+  host.append(s);
+});
+
+// ─── Navegación tipo presentación ───
+const deck = document.getElementById('deck');
+const slides = [...document.querySelectorAll('.slide')];
+const total = slides.length;
+const pad = x => String(x).padStart(2, '0');
+slides.forEach((s, i) => { const el = s.querySelector('.idx'); if (el) el.textContent = pad(i + 1) + ' / ' + pad(total); });
+let current = 0;
+const counter = document.getElementById('counter');
+const io = new IntersectionObserver(es => es.forEach(e => {
+  if (e.isIntersecting) { current = slides.indexOf(e.target); counter.textContent = pad(current + 1) + ' / ' + pad(total); }
+}), { root: deck, threshold: 0.55 });
+slides.forEach(s => io.observe(s));
+const go = i => slides[Math.max(0, Math.min(total - 1, i))].scrollIntoView({ behavior: 'smooth' });
+document.getElementById('prev').onclick = () => go(current - 1);
+document.getElementById('next').onclick = () => go(current + 1);
+deck.addEventListener('keydown', e => {
+  if (['ArrowDown','PageDown','ArrowRight'].includes(e.key)) { e.preventDefault(); go(current + 1); }
+  if (['ArrowUp','PageUp','ArrowLeft'].includes(e.key)) { e.preventDefault(); go(current - 1); }
+});
+deck.tabIndex = -1; deck.focus({ preventScroll: true });
+</script>
+</body>
+</html>
