@@ -17,7 +17,8 @@
   .deck{height:100vh;height:100dvh;overflow-y:auto;scroll-snap-type:y mandatory;scroll-behavior:smooth}
   .slide{min-height:100vh;min-height:100dvh;scroll-snap-align:start;padding:28px clamp(20px,5vw,72px) 36px;display:flex;flex-direction:column;justify-content:space-between;gap:32px;border-bottom:1px solid var(--line);position:relative}
   .top,.foot{display:flex;justify-content:space-between;align-items:center;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
-  .foot{border-top:1px solid var(--line);padding-top:16px}
+  .foot{border-top:1px solid var(--line);padding-top:16px;padding-right:200px}
+  @media (max-width:640px){.foot{padding-right:0}}
   .logo{font-family:'Space Grotesk',sans-serif;font-weight:700;letter-spacing:-.065em;display:inline-flex;align-items:flex-end;line-height:.9;color:var(--bone);text-transform:none}
   .logo i{display:inline-block;background:var(--lime);width:.23em;height:.23em;margin-left:.07em;margin-bottom:.12em}
   .kicker{font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--lime);margin:0 0 18px}
@@ -53,6 +54,39 @@
   .nav button{all:unset;cursor:pointer;width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--bone)}
   .nav button:hover,.nav button:focus-visible{background:var(--lime);color:var(--ink)}
   .hint{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+  .seg{display:flex;gap:6px;background:var(--ink2);border:1px solid var(--line);border-radius:999px;padding:5px;flex-wrap:wrap}
+  .seg button{all:unset;cursor:pointer;padding:10px 16px;border-radius:999px;font-size:14px;font-weight:600;color:var(--muted);min-height:24px}
+  .seg button[aria-selected="true"]{background:var(--lime);color:var(--ink)}
+  .seg button:focus-visible{outline:2px solid var(--lime);outline-offset:2px}
+  .crm{margin-top:28px;background:#F7F7F4;color:#16161A;border-radius:24px;padding:20px;box-shadow:0 30px 80px rgba(0,0,0,.35)}
+  .kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+  .kpi{background:#fff;border:1px solid #E6E5DF;border-radius:16px;padding:14px 16px}
+  .kpi b{display:block;font-family:'Space Grotesk',sans-serif;font-size:32px;letter-spacing:-.02em;line-height:1.1}
+  .kpi span{font-size:12px;color:#5A5A62;text-transform:uppercase;letter-spacing:.08em}
+  .crm-body{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:12px;margin-top:12px}
+  .board{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+  .col{background:#EFEEE9;border-radius:14px;padding:10px;min-height:220px}
+  .col h4{margin:2px 4px 10px;font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:#4A4A52;display:flex;justify-content:space-between}
+  .lead-c{all:unset;box-sizing:border-box;cursor:pointer;display:block;width:100%;background:#fff;border:1px solid #E2E1DA;border-radius:12px;padding:10px 12px;margin-bottom:8px;transition:transform .15s}
+  .lead-c:hover{transform:translateY(-2px);border-color:#16161A}
+  .lead-c:focus-visible{outline:2px solid #5B5BF0}
+  .lead-c strong{display:block;font-size:14px}
+  .lead-c em{font-style:normal;font-size:12px;color:#5A5A62;display:block;margin-top:2px}
+  .chip{display:inline-block;font-size:11px;font-weight:600;border-radius:999px;padding:2px 8px;margin-top:6px;background:#EEF0FF;color:#3B3BB8}
+  .chip.wa{background:#E3F6E8;color:#1D6B36}.chip.ref{background:#FFF1DE;color:#8A4B00}
+  .col.done{background:#E9F8C9}
+  .side{display:flex;flex-direction:column;gap:12px}
+  .panel{background:#fff;border:1px solid #E6E5DF;border-radius:16px;padding:14px}
+  .ph{margin:0 0 10px;font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:#4A4A52;font-weight:600}
+  .alerts{list-style:none;margin:0;padding:0;font-size:13px;line-height:1.4}
+  .alerts li{padding:8px 0;border-top:1px solid #EFEEE9}
+  .alerts li:first-child{border-top:0}
+  .bar{margin-bottom:10px;font-size:13px}
+  .bar div{height:8px;border-radius:99px;background:#EFEEE9;margin-top:5px;overflow:hidden}
+  .bar i{display:block;height:100%;border-radius:99px;background:#16161A;transition:width .4s}
+  .crm-note{margin:12px 2px 0;font-size:12px;color:#5A5A62}
+  @media (max-width:1000px){.crm-body{grid-template-columns:1fr}.board{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media (max-width:640px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.board{grid-template-columns:1fr}}
   @media (max-width:900px){.grid4{grid-template-columns:repeat(2,minmax(0,1fr))}}
   @media (max-width:640px){.grid2,.grid4{grid-template-columns:1fr}.hint{display:none}.slide{padding-bottom:90px}}
 </style>
@@ -94,6 +128,55 @@
 
   <!-- PORTFOLIO (se genera desde el array CLIENTS) -->
   <div id="portfolio"></div>
+
+  <!-- Y NO SOLO ES CONTENIDO -->
+  <section class="slide" aria-label="Y no solo es contenido">
+    <div class="top"><span>Gestión</span><span class="idx"></span></div>
+    <div>
+      <p class="kicker">Y no solo es contenido</p>
+      <h2>El contenido trae<br>la consulta. <span>El CRM<br>la convierte en venta.</span></h2>
+      <div class="grid4" style="margin-top:40px">
+        <div class="card"><span class="num">01</span><h3>Cada consulta, anotada</h3><p>Instagram, WhatsApp o boca en boca: todo queda en un solo lugar, con nombre y qué quería.</p></div>
+        <div class="card"><span class="num">02</span><h3>Seguimiento</h3><p>Si nadie respondió en 24 horas, te avisa. Ninguna consulta se enfría.</p></div>
+        <div class="card"><span class="num">03</span><h3>Turnos y clientes</h3><p>Quién viene, quién renovó y a quién le toca volver.</p></div>
+        <div class="card lime"><span class="num">04</span><h3>Números claros</h3><p>Cuánto vendiste y de dónde vino cada cliente, sin planillas eternas.</p></div>
+      </div>
+    </div>
+    <div class="foot"><span>CRM a medida</span><span>Deslizá para ver la demo ↓</span></div>
+  </section>
+
+  <!-- DEMO CRM -->
+  <section class="slide" aria-label="Demo del CRM">
+    <div class="top"><span>Así se vería tu CRM</span><span class="idx"></span></div>
+    <div>
+      <div class="client-head">
+        <div><p class="kicker">Mini simulacro · datos de ejemplo</p><h2 style="font-size:clamp(36px,5vw,76px)">Probalo<span>.</span></h2></div>
+        <div class="seg" role="tablist" aria-label="Elegí un rubro">
+          <button type="button" role="tab" data-r="gym" aria-selected="true">Gimnasio</button>
+          <button type="button" role="tab" data-r="estetica" aria-selected="false">Estética</button>
+          <button type="button" role="tab" data-r="gastro" aria-selected="false">Gastronomía</button>
+        </div>
+      </div>
+      <div class="crm" id="crm">
+        <div class="kpis" id="kpis"></div>
+        <div class="crm-body">
+          <div class="board" id="board"></div>
+          <aside class="side">
+            <div class="panel">
+              <p class="ph">Para hoy</p>
+              <ul id="alerts" class="alerts"></ul>
+            </div>
+            <div class="panel">
+              <p class="ph">¿De dónde llegan?</p>
+              <div id="sources"></div>
+            </div>
+          </aside>
+        </div>
+        <p class="crm-note">Tocá una tarjeta para pasarla a la siguiente etapa. Los nombres y números son inventados, solo para mostrar cómo funciona.</p>
+      </div>
+    </div>
+    <div class="foot"><span>Demo interactiva</span><span>Cada CRM se arma a medida del negocio</span></div>
+  </section>
 
   <!-- CÓMO TRABAJAMOS -->
   <section class="slide" aria-label="Cómo trabajamos">
@@ -203,6 +286,76 @@ CLIENTS.forEach((c, i) => {
   });
   host.append(s);
 });
+
+// ─── DEMO CRM (datos inventados) ───
+const STAGES = ['Nueva consulta','Respondida','Turno agendado','Cliente'];
+const DEMO = {
+  gym: { unit:'socios', leads:[
+    {n:'Martina G.', q:'Pregunta precio del pase libre', src:'ig', s:0, h:'hace 2 h'},
+    {n:'Lucas P.', q:'Quiere clase de prueba', src:'wa', s:0, h:'hace 5 h'},
+    {n:'Sofía R.', q:'Horarios de funcional', src:'ig', s:1, h:'ayer'},
+    {n:'Diego M.', q:'Plan para 2 personas', src:'ref', s:1, h:'ayer'},
+    {n:'Camila T.', q:'Clase de prueba jueves 19 h', src:'wa', s:2, h:'jueves'},
+    {n:'Nicolás F.', q:'Pase libre trimestral', src:'ig', s:3, h:'esta semana'},
+    {n:'Valentina L.', q:'Renovó cuota mensual', src:'ref', s:3, h:'esta semana'} ],
+    alerts:['Lucas P. espera respuesta hace 5 h','Camila T. viene a la clase de prueba el jueves','3 socios vencen la cuota esta semana'] },
+  estetica: { unit:'clientas', leads:[
+    {n:'Julieta A.', q:'Precio de depilación láser', src:'ig', s:0, h:'hace 1 h'},
+    {n:'Paula V.', q:'Turno para limpieza facial', src:'wa', s:0, h:'hace 3 h'},
+    {n:'Carolina S.', q:'Combo piernas + axilas', src:'ig', s:1, h:'ayer'},
+    {n:'Agustina B.', q:'Consulta por masajes', src:'ref', s:2, h:'viernes 10 h'},
+    {n:'Florencia D.', q:'Sesión 3 de 6 de láser', src:'wa', s:2, h:'sábado'},
+    {n:'Lorena K.', q:'Pack 6 sesiones', src:'ig', s:3, h:'esta semana'} ],
+    alerts:['Paula V. espera respuesta hace 3 h','A Florencia D. le toca la sesión 3 el sábado','4 clientas sin volver hace más de 45 días'] },
+  gastro: { unit:'pedidos', leads:[
+    {n:'Martín C.', q:'Picada para 15 personas sábado', src:'wa', s:0, h:'hace 30 min'},
+    {n:'Romina E.', q:'¿Tienen opciones sin TACC?', src:'ig', s:0, h:'hace 4 h'},
+    {n:'Federico H.', q:'Reserva mesa para 8', src:'ig', s:1, h:'ayer'},
+    {n:'Empresa Nort', q:'Catering fin de año', src:'ref', s:2, h:'viernes'},
+    {n:'Ana M.', q:'Pedido semanal de quesos', src:'wa', s:3, h:'esta semana'},
+    {n:'Tomás Q.', q:'Picada para el partido', src:'wa', s:3, h:'esta semana'} ],
+    alerts:['Martín C. pidió presupuesto hace 30 min','Confirmar catering de Empresa Nort el viernes','6 clientes no compran hace 30 días: mandarles la promo'] }
+};
+const SRC = { ig:['Instagram','chip'], wa:['WhatsApp','chip wa'], ref:['Recomendación','chip ref'] };
+let rubro = 'gym', state = {};
+Object.keys(DEMO).forEach(k => state[k] = DEMO[k].leads.map(l => ({...l})));
+function esc(t){ return t.replace(/[&<>"]/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch])); }
+function renderCRM(){
+  const leads = state[rubro], cfg = DEMO[rubro];
+  const total = leads.length, clientes = leads.filter(l => l.s === 3).length, turnos = leads.filter(l => l.s === 2).length, pend = leads.filter(l => l.s === 0).length;
+  document.getElementById('kpis').innerHTML =
+    `<div class="kpi"><span>Consultas del mes</span><b>${total}</b></div>
+     <div class="kpi"><span>Sin responder</span><b style="color:${pend ? '#C0392B' : '#16161A'}">${pend}</b></div>
+     <div class="kpi"><span>Turnos agendados</span><b>${turnos}</b></div>
+     <div class="kpi"><span>Nuevos ${cfg.unit}</span><b>${clientes} <small style="font-size:14px;color:#5A5A62">(${Math.round(clientes / total * 100)}%)</small></b></div>`;
+  const board = document.getElementById('board');
+  board.innerHTML = '';
+  STAGES.forEach((st, i) => {
+    const col = document.createElement('div');
+    col.className = 'col' + (i === 3 ? ' done' : '');
+    const items = leads.filter(l => l.s === i);
+    col.innerHTML = `<h4>${st}<span>${items.length}</span></h4>`;
+    items.forEach(l => {
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'lead-c';
+      b.setAttribute('aria-label', l.n + ': ' + l.q + (i < 3 ? '. Pasar a ' + STAGES[i + 1] : ''));
+      b.innerHTML = `<strong>${esc(l.n)}</strong><em>${esc(l.q)}</em><span class="${SRC[l.src][1]}">${SRC[l.src][0]}</span> <em style="display:inline;margin-left:4px">${esc(l.h)}</em>`;
+      b.onclick = () => { l.s = (l.s + 1) % 4; renderCRM(); };
+      col.append(b);
+    });
+    board.append(col);
+  });
+  document.getElementById('alerts').innerHTML = cfg.alerts.map(a => `<li>${esc(a)}</li>`).join('');
+  const counts = { ig:0, wa:0, ref:0 }; leads.forEach(l => counts[l.src]++);
+  document.getElementById('sources').innerHTML = Object.keys(counts).map(k =>
+    `<div class="bar">${SRC[k][0]} · ${counts[k]}<div><i style="width:${counts[k] / total * 100}%"></i></div></div>`).join('');
+}
+document.querySelectorAll('.seg button').forEach(b => b.onclick = () => {
+  rubro = b.dataset.r;
+  document.querySelectorAll('.seg button').forEach(x => x.setAttribute('aria-selected', x === b));
+  renderCRM();
+});
+renderCRM();
 
 // ─── Navegación tipo presentación ───
 const deck = document.getElementById('deck');
