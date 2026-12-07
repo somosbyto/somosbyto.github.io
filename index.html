@@ -206,6 +206,7 @@ footer a:hover{color:var(--lime)}
   nav.links{display:none}
 }
 @media (max-width:640px){
+  .bigtxt{display:none}
   .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
   .services{grid-template-columns:1fr}.svc+.svc{border-left:0;border-top:1px solid rgba(14,14,18,.15)}.svc{padding:30px 22px}
   .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.board{grid-template-columns:1fr}
@@ -340,8 +341,8 @@ footer a:hover{color:var(--lime)}
         <div class="step"><span class="n">04</span><h3>Medimos</h3><p>Consultas, clientes y ventas. Lo que no vende, se cambia.</p><span class="pill">Reporte mensual</span></div>
       </div>
       <div class="nums rv">
-        <div><b data-count="7">0</b><span>Marcas</span><small>que ya confiaron</small></div>
-        <div><b data-count="17">0</b><span>Piezas</span><small>en este portfolio</small></div>
+        <div><b data-count="6">0</b><span>Marcas</span><small>que ya confiaron</small></div>
+        <div><b data-count="14">0</b><span>Piezas</span><small>en este portfolio</small></div>
         <div><b data-count="2">0</b><span>Especialistas</span><small>contenido + sistemas</small></div>
         <div><b>24h</b><span>Seguimiento</span><small>ninguna consulta se enfría</small></div>
       </div>
@@ -350,13 +351,12 @@ footer a:hover{color:var(--lime)}
 
   <!-- CIERRE -->
   <section class="closing" id="contacto">
-    <div class="bigtxt" aria-hidden="true">EPIC.</div>
     <div class="wrap" style="position:relative;width:100%">
       <p class="eyebrow rv">¿Hablamos?</p>
       <h2 class="rv d1" style="font-size:clamp(56px,9vw,150px)">Hagamos que<br>tu negocio<br>se vea<span class="dot">.</span></h2>
       <div class="cta-row rv d2" style="display:flex;gap:14px;margin-top:44px;flex-wrap:wrap">
         <a class="btn" href="mailto:somosbyto@gmail.com?subject=Quiero%20hablar%20con%20BYTO">Escribinos ↗</a>
-        <a class="btn ghost" href="https://instagram.com/somosbyto" target="_blank" rel="noopener">@somosbyto</a>
+        <a class="btn ghost" href="https://instagram.com/somosbyto" target="_blank" rel="noopener">Instagram ↗</a>
       </div>
       <p class="lead rv d3">somosbyto@gmail.com · Zona Norte, Buenos Aires</p>
     </div>
@@ -376,10 +376,6 @@ const CLIENTS = [
   { name:"Angus Brother", rubro:"Hamburguesería", videos:[
     {id:"1CBuL6bQN6e4stC1LHlqojeJCt_lApm8b", t:"Hamburguesa fuera de carta"},
     {id:"1D02h4YqiZOPh1eMjhj6olYfnkxQKdSbf", t:"Ruido en mi cabeza"} ]},
-  { name:"Don Tor Pollo", rubro:"Gastronomía", videos:[
-    {id:"11B-z9-VK7NLVMkelKghYlZS00sD6CmQK", t:"Burger del mes"},
-    {id:"141r7RMd3qNzai5rLeUrDKouu5ba-uEdj", t:"Promos de septiembre"},
-    {id:"1PQDBDB0r0-FKqu5G7BH36PuujPVEnJ-9", t:"Reel"} ]},
   { name:"Virtus Padel", rubro:"Pádel", videos:[
     {id:"124GFKWmfCNUUgnFRPpOpdl_7-NgpY1dN", t:"Virtus Padel"},
     {id:"1le3zPkaQtUsw8K3-gfHixfYVKmRBbucm", t:"Bolso de pádel"},
