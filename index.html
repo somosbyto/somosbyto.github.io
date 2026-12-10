@@ -127,6 +127,44 @@ section.s{padding:130px 0;position:relative;overflow:hidden}
 .modal .close{position:absolute;top:-52px;right:0;background:var(--lime);color:var(--ink);border:0;width:44px;height:44px;font-size:22px;font-weight:700;cursor:pointer}
 .modal .cap{position:absolute;bottom:-40px;left:0;font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
 
+
+/* casos */
+.case{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:56px;align-items:center;margin-top:72px;padding-top:56px;border-top:1px solid rgba(14,14,18,.15)}
+.case.rev{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)}
+.case h3{font-size:clamp(40px,4.6vw,72px);margin:14px 0 18px}
+.case .tagline{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#4B4BD8}
+.case p{font-size:17px;line-height:1.55;color:#45454D;margin:0 0 22px}
+.checks{list-style:none;padding:0;margin:0 0 28px}
+.checks li{padding:12px 0;border-top:1px solid rgba(14,14,18,.12);font-size:16px;font-weight:500;display:flex;gap:12px}
+.checks li::before{content:"";flex:0 0 10px;height:10px;margin-top:6px;background:#C6F432;outline:1px solid #0E0E12}
+.browser{background:#fff;border:1px solid rgba(14,14,18,.15);box-shadow:0 40px 90px rgba(14,14,18,.25);transform:rotate(-1.2deg)}
+.browser .top{display:flex;align-items:center;gap:7px;padding:10px 12px;border-bottom:1px solid #E6E5DF;font-size:12px;color:#5A5A62}
+.browser .top i{width:10px;height:10px;border-radius:50%;background:#DADAD3}
+.browser .top span{margin-left:8px;background:#F1F0EA;padding:4px 12px;border-radius:6px}
+.browser img{width:100%}
+.ig{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.ig .ph9{aspect-ratio:9/16;background:var(--ink) center/cover;position:relative;overflow:hidden;border:1px solid rgba(14,14,18,.15)}
+.ig iframe{width:100%;height:100%;border:0;background:#fff}
+.ig button{all:unset;cursor:pointer;position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:14px;color:var(--bone);background:linear-gradient(160deg,#0E0E12,#1d2a0b)}
+.ig button:focus-visible{outline:3px solid #4B4BD8}
+.ig button b{font-family:'Space Grotesk',sans-serif;text-transform:uppercase;font-size:15px;line-height:1.05}
+.ig button small{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--lime)}
+.ig .pl{position:absolute;top:10px;right:10px;width:38px;height:38px;border-radius:50%;background:var(--lime);display:flex;align-items:center;justify-content:center}
+.sys{background:var(--ink);color:var(--bone);padding:22px;box-shadow:0 40px 90px rgba(14,14,18,.3);transform:rotate(1deg)}
+.sys .head{display:flex;justify-content:space-between;align-items:center;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);padding-bottom:14px;border-bottom:1px solid var(--line)}
+.sys .k{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:16px 0}
+.sys .k div{border:1px solid var(--line);padding:14px}
+.sys .k b{display:block;font-family:'Space Grotesk',sans-serif;font-size:36px;line-height:1;color:var(--lime)}
+.sys .k span{display:block;margin-top:6px;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.sys table{width:100%;border-collapse:collapse;font-size:13px}
+.sys th{text-align:left;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600;padding:8px 6px;border-bottom:1px solid var(--line)}
+.sys td{padding:10px 6px;border-bottom:1px solid var(--line)}
+.pri{display:inline-block;font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:3px 8px}
+.pri.hoy{background:var(--lime);color:var(--ink)}.pri.sem{background:#5B5BF0;color:#fff}.pri.mes{border:1px solid var(--line);color:var(--muted)}
+.sys .note{margin:12px 0 0;font-size:11px;color:var(--muted)}
+@media (max-width:1000px){.case,.case.rev{grid-template-columns:1fr;gap:36px}.case.rev .media{order:2}}
+@media (max-width:640px){.browser,.sys{transform:none}.sys{padding:14px}.sys table{font-size:11px}.ig{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.ig button b{font-size:12px}.sys .k b{font-size:26px}}
+
 /* crm */
 .big-statement{font-size:clamp(44px,6.6vw,104px)}
 .feat{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:64px;border-top:1px solid rgba(14,14,18,.25)}
@@ -222,7 +260,7 @@ footer a:hover{color:var(--lime)}
   <div class="wrap">
     <a class="logo" href="#top" aria-label="BYTO, volver arriba">byto<i></i></a>
     <nav class="links" aria-label="Secciones">
-      <a href="#servicios">Servicios</a><a href="#trabajos">Trabajos</a><a href="#crm">CRM</a><a href="#metodo">Método</a>
+      <a href="#servicios">Servicios</a><a href="#trabajos">Trabajos</a><a href="#casos">Casos</a><a href="#crm">CRM</a><a href="#metodo">Método</a>
     </nav>
     <a class="btn" href="https://wa.me/5491136796406?text=Hola%21%20Vi%20la%20p%C3%A1gina%20de%20BYTO%20y%20quiero%20saber%20m%C3%A1s%20%F0%9F%99%8C" target="_blank" rel="noopener">Arranquemos</a>
   </div>
@@ -286,10 +324,83 @@ footer a:hover{color:var(--lime)}
     </div>
   </section>
 
+  <!-- CASOS -->
+  <section class="s light" id="casos">
+    <div class="wrap">
+      <p class="eyebrow rv"><b>03</b> Casos</p>
+      <h2 class="rv d1">De punta<br>a punta<span class="dot">.</span></h2>
+      <p class="lead rv d2">Web, contenido y sistema de seguimiento: así trabajamos con dos marcas de pelotas y artículos deportivos.</p>
+
+      <div class="case">
+        <div class="rv">
+          <span class="tagline">Topball · Fábrica de pelotas desde 1974</span>
+          <h3>Web catálogo<span class="dot">.</span></h3>
+          <p>Rehicimos la web de la fábrica desde cero: un catálogo claro para mayoristas, escuelas y kinesiólogos que termina en un pedido por WhatsApp.</p>
+          <ul class="checks">
+            <li>Catálogo por rubro: recreación y escuelas, kinesiología y pelotas con logo</li>
+            <li>Buscador y carrito de pedido que se envía por WhatsApp</li>
+            <li>Sección "Cotizá la tuya con tu logo" para regalos empresariales</li>
+          </ul>
+          <a class="btn dark" href="https://www.topball.com.ar" target="_blank" rel="noopener">Ver topball.com.ar ↗</a>
+        </div>
+        <div class="media rv d2">
+          <div class="browser"><div class="top"><i></i><i></i><i></i><span>topball.com.ar</span></div><img src="assets/topball.jpg" alt="Página de inicio de topball.com.ar: pelotas de goma espuma de fábrica" loading="lazy"></div>
+        </div>
+      </div>
+
+      <div class="case rev">
+        <div class="media rv">
+          <div class="ig" id="igReels"></div>
+        </div>
+        <div class="rv d2">
+          <span class="tagline">Ball Flex · Pelotas y entrenamiento</span>
+          <h3>Contenido que vende<span class="dot">.</span></h3>
+          <p>Reactivamos la cuenta de Instagram y TikTok de la marca con reels producidos y editados por nosotros: producto, humor y piezas para regalos empresariales.</p>
+          <ul class="checks">
+            <li>Reels verticales editados, con voz en off y textos animados</li>
+            <li>Piezas para fechas clave (fin de año, Navidad, regalos con logo)</li>
+            <li>Misma estética en Instagram y TikTok</li>
+          </ul>
+          <a class="btn dark" href="https://www.instagram.com/ball.flex/" target="_blank" rel="noopener">Ver @ball.flex ↗</a>
+        </div>
+      </div>
+
+      <div class="case">
+        <div class="rv">
+          <span class="tagline">Ball Flex · Uso interno</span>
+          <h3>Sistema de seguimiento<span class="dot">.</span></h3>
+          <p>Ordenamos las ventas de la fábrica: qué clientes hay que reactivar, a quién escribirle esta semana y cómo vienen los pedidos, todo en un solo lugar.</p>
+          <ul class="checks">
+            <li>Análisis de todo el historial de WhatsApp para detectar clientes dormidos</li>
+            <li>Lista priorizada con el próximo paso y el mensaje listo para cada uno</li>
+            <li>Base de agencias de merchandising para vender pelotas con logo</li>
+            <li>Tablero de pedidos, flujo de caja, cuentas por cobrar y cierre mensual</li>
+          </ul>
+        </div>
+        <div class="media rv d2">
+          <div class="sys" role="img" aria-label="Vista del sistema de seguimiento de Ball Flex con datos de muestra">
+            <div class="head"><span>Seguimiento · Ball Flex</span><span>Clientes a reactivar</span></div>
+            <div class="k"><div><b>669</b><span>Chats analizados</span></div><div><b>24</b><span>Clientes priorizados</span></div><div><b>53</b><span>Agencias detectadas</span></div></div>
+            <table>
+              <thead><tr><th>Cliente</th><th>Rubro</th><th>Prioridad</th><th>Próximo paso</th></tr></thead>
+              <tbody>
+                <tr><td>Cliente A</td><td>Kinesiología</td><td><span class="pri hoy">Hoy</span></td><td>Pasar lista de precios</td></tr>
+                <tr><td>Cliente B</td><td>Merchandising</td><td><span class="pri hoy">Hoy</span></td><td>Cotizar 200 con logo</td></tr>
+                <tr><td>Cliente C</td><td>Distribuidor</td><td><span class="pri sem">Semana</span></td><td>Ofrecer reposición</td></tr>
+                <tr><td>Cliente D</td><td>Escuela</td><td><span class="pri mes">2 semanas</span></td><td>Mandar catálogo</td></tr>
+              </tbody>
+            </table>
+            <p class="note">Vista ilustrativa: los nombres reales de los clientes se reemplazaron.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- CRM -->
   <section class="s limebg" id="crm">
     <div class="wrap">
-      <p class="eyebrow rv"><b>03</b> Y no solo es contenido</p>
+      <p class="eyebrow rv"><b>04</b> Y no solo es contenido</p>
       <h2 class="big-statement rv d1">El contenido trae la consulta<span class="dot">.</span><br>El CRM la convierte en venta<span class="dot">.</span></h2>
       <div class="feat rv d2">
         <div><b>01</b><h4>Todo anotado</h4><p>Instagram, WhatsApp o boca en boca: cada consulta queda en un solo lugar.</p></div>
@@ -304,7 +415,7 @@ footer a:hover{color:var(--lime)}
     <div class="wrap">
       <div class="work-head">
         <div>
-          <p class="eyebrow rv"><b>04</b> Mini simulacro</p>
+          <p class="eyebrow rv"><b>05</b> Mini simulacro</p>
           <h2 class="rv d1">Probalo<span class="dot">.</span></h2>
         </div>
         <div class="seg rv d2" role="tablist" aria-label="Elegí un rubro">
@@ -331,7 +442,7 @@ footer a:hover{color:var(--lime)}
   <!-- MÉTODO -->
   <section class="s light" id="metodo">
     <div class="wrap">
-      <p class="eyebrow rv"><b>05</b> El método</p>
+      <p class="eyebrow rv"><b>06</b> El método</p>
       <h2 class="rv d1">Cómo<br>trabajamos<span class="dot">.</span></h2>
       <p class="lead rv d2">Un circuito mensual simple. Cada paso deja algo concreto para aprobar antes de pasar al siguiente.</p>
       <div class="steps rv d2">
@@ -438,6 +549,23 @@ function closeModal(){ modal.classList.remove('open'); mframe.innerHTML = ''; if
 document.getElementById('mclose').onclick = closeModal;
 modal.addEventListener('click', e => { if (e.target === modal) closeModal(); });
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && modal.classList.contains('open')) closeModal(); });
+
+
+// reels de Ball Flex (Instagram)
+const IG = [
+  {id:'DgIaVgvpt8l', t:'Nivel de estrés', img:'assets/bf-reel1.jpg'},
+  {id:'Df7YuiEO22i', t:'Tu marca, en la mano de todos', img:'assets/bf-reel2.jpg'},
+  {id:'Df5BXpbAk1e', t:'Hecha para jugar', img:'assets/bf-reel3.jpg'} ];
+const igBox = document.getElementById('igReels');
+IG.forEach(r => {
+  const d = document.createElement('div'); d.className = 'ph9';
+  const b = document.createElement('button'); b.type = 'button';
+  b.setAttribute('aria-label', 'Ver reel de Ball Flex en Instagram: ' + r.t);
+  b.style.background = `linear-gradient(to top,rgba(14,14,18,.85),rgba(14,14,18,0) 50%), url(${r.img}) center/cover`;
+  b.innerHTML = `<span class="pl"><svg width="16" height="16" viewBox="0 0 24 24" fill="#0E0E12" aria-hidden="true"><polygon points="7 4 20 12 7 20"/></svg></span><b>${r.t}</b>`;
+  b.onclick = () => { d.innerHTML = `<iframe src="https://www.instagram.com/reel/${r.id}/embed" title="Reel de Ball Flex" allowfullscreen loading="lazy"></iframe>`; };
+  d.append(b); igBox.append(d);
+});
 
 // ─── DEMO CRM (datos inventados) ───
 const STAGES = ['Nueva consulta','Respondida','Turno agendado','Cliente'];
